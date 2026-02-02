@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Harshita 🧸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Handlee&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper-white: #fffdf5;
+            --line-blue: #d1e3f8;
+            --romantic-red: #c9184a;
+            --deep-pink: #ff4d6d;
+            --soft-pink: #ffdae0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Handlee', cursive;
+        }
+
+        body {
+            background-color: var(--soft-pink);
+            background: radial-gradient(circle, #fff5f6 0%, #ffdae0 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* --- Floating Hearts --- */
+        #hearts-box {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .heart {
+            position: absolute;
+            color: var(--deep-pink);
+            opacity: 0.5;
+            animation: floatUp linear forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Answer Sheet --- */
+        .answer-sheet {
+            background-color: var(--paper-white);
+            width: 95%;
+            max-width: 450px;
+            min-height: 550px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1), 0 0 0 10px white;
+            position: relative;
+            padding: 40px 30px;
+            background-image: linear-gradient(var(--line-blue) 1px, transparent 1px);
+            background-size: 100% 35px;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .sheet-header {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 40px;
+            color: #444;
+            border-bottom: 2px solid var(--romantic-red);
+            padding-bottom: 8px;
+            font-weight: bold;
+        }
+
+        #qText {
+            font-size: 1.6rem;
+            color: #333;
+            line-height: 1.6;
+            text-align: center;
+            margin-top: 20px;
+            min-height: 120px;
+        }
+
+        /* --- Buttons --- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-top: auto;
+            padding-bottom: 50px;
+            min-height: 200px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: 2px solid var(--romantic-red);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #yesBtn {
+            background: var(--romantic-red);
+            color: white;
+            z-index: 100; /* Ensure it stays above floating hearts */
+        }
+
+        #noBtn {
+            background: #444;
+            color: white;
+            border-color: #222;
+            position: relative;
+            z-index: 90;
+        }
+
+        .teddy {
+            position: absolute;
+            font-size: 60px;
+            z-index: 15;
+            user-select: none;
+        }
+        .t-tr { top: -30px; right: -20px; transform: rotate(15deg); }
+        .t-bl { bottom: -20px; left: -20px; transform: rotate(-15deg); }
+
+        /* --- Final Screen --- */
+        #final-screen {
+            display: none;
+            text-align: center;
+            z-index: 20;
+        }
+
+        .bitmoji-bg {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%; height: 60%;
+            /* Note: Emojis used as placeholders for Bitmojis */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="0.9em" font-size="90">👩‍❤️‍💋‍👨</text></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .success-msg {
+            font-size: 1.8rem;
+            color: var(--romantic-red);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-box"></div>
+
+    <div class="answer-sheet" id="mainSheet">
+        <div class="teddy t-tr">🧸</div>
+        <div class="teddy t-bl">🧸</div>
+
+        <div class="sheet-header">
+            <p>Subject: Our Heart's Questionnaire</p>
+            <p>Matter: HARSHITA ADIT ❤️</p>
+        </div>
+
+        <div id="content-box">
+            <div id="qText">Do you feel happy and safe when you’re with me?</div>
+            <div class="btn-group">
+                <button id="yesBtn" onclick="handleYes()">YES</button>
+                <button id="noBtn" onmouseover="handleNoInteraction()" onclick="handleNoInteraction()">NO</button>
+            </div>
+        </div>
+
+        <div id="final-screen">
+            <div class="bitmoji-bg"></div>
+            <h1 class="success-msg">I knew you said yes! You have made me the happiest person in the world.</h1>
+            <p style="font-size: 1.4rem; color: #555;">Can't wait to celebrate this special day with you! 💖</p>
+            <div style="font-size: 4rem; margin-top: 20px;">🧸✨🧸</div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            "Do you feel happy and safe when you’re with me?",
+            "Do I make you smile even on boring days?",
+            "Do you like the little moments we share together?",
+            "Do you enjoy spending time with me, even doing nothing?",
+            "Do you feel special when you’re with me?",
+            "Do you think we make a good team?",
+            "Do you feel excited about more memories together?",
+            "Will you be my Valentine? ❤️"
+        ];
+
+        let currentQ = 0;
+        let yesScale = 1;
+
+        // Background Hearts
+        function createHeart() {
+            const container = document.getElementById('hearts-box');
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 400);
+
+        // NO Button - Always moves
+        function handleNoInteraction() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+
+            // Move the button
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Grow YES button only on the last question
+            if (currentQ === questions.length - 1) {
+                yesScale += 0.4;
+                yesBtn.style.transform = `scale(${yesScale})`;
+            }
+        }
+
+        // YES Button
+        function handleYes() {
+            currentQ++;
+            if (currentQ < questions.length) {
+                document.getElementById('qText').innerText = questions[currentQ];
+                
+                // Return NO button to its place for the next question
+                const noBtn = document.getElementById('noBtn');
+                noBtn.style.position = 'relative';
+                noBtn.style.left = '0';
+                noBtn.style.top = '0';
+            } else {
+                showFinal();
+            }
+        }
+
+        function showFinal() {
+            document.getElementById('content-box').style.display = 'none';
+            document.getElementById('final-screen').style.display = 'block';
+            document.getElementById('mainSheet').style.backgroundImage = 'none'; // Clear paper lines
+            
+            // Celebration effects
+            setInterval(createHeart, 100);
+        }
+    </script>
+</body>
+</html>
